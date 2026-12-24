@@ -1,0 +1,1 @@
+import { WritePage } from "@/components/app/write"; export const metadata = { title: "Write the story" }; export default async function P({ params }: { params: Promise<{ id: string }> }) { return <WritePage id={(await params).id} />; }

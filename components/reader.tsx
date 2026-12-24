@@ -1,0 +1,15 @@
+"use client";
+import { useEffect, useState } from "react";
+import { ABOUT } from "@/lib/profile";
+const post = (u: string, b: object) => fetch(u, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) });
+export function Opened({ handle, id = "" }: { handle: string; id?: string }) { useEffect(() => { post("/api/view", { handle, id }).catch(() => {}); }, [handle, id]); return null; }
+export function NoteForm({ handle, id, to }: { handle: string; id: string; to: string }) {
+  const [f, setF] = useState({ text: "", from: "", about: ABOUT[0] as string, website: "" }); const [st, setSt] = useState<"" | "busy" | "sent">(""); const [err, setErr] = useState(""); const up = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
+  const box = "w-full border border-[#14171a] bg-white px-4 py-3 text-[18px]";
+  return <section className="bg-white text-[#14171a] font-serif border-t border-[#14171a] px-[6vw] py-[6vw]" aria-label="Leave a note"><div className="grid md:grid-cols-[1fr_2fr] gap-x-10 gap-y-6"><div><h2 className="italic text-[28px] leading-tight">Tell {to || "the maker"} what you think</h2><p className="mt-3 text-[17px] text-[#555] max-w-[22em]">Your note goes to them privately. It is not shown on this page.</p></div>
+    {st === "sent" ? <p role="status" className="text-[24px]">Thank you. Your note was sent.</p> : <form className="space-y-4 max-w-[640px]" onSubmit={async (e) => { e.preventDefault(); if (f.text.trim().length < 3) return setErr("Write a few words first."); setSt("busy"); setErr(""); try { const r = await post("/api/feedback", { handle, id, ...f }); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error); setSt("sent"); } catch (x) { setErr((x as Error).message || "Your note could not be sent. Try again."); setSt(""); } }}>
+      <label className="block"><span className="block text-[16px] mb-1">Your note</span><textarea id="note-text" className={box} rows={4} maxLength={1000} value={f.text} onChange={up("text")} /></label>
+      <div className="grid sm:grid-cols-2 gap-4"><label className="block"><span className="block text-[16px] mb-1">About</span><select id="note-about" className={box} value={f.about} onChange={up("about")}>{ABOUT.map((a) => <option key={a}>{a}</option>)}</select></label><label className="block"><span className="block text-[16px] mb-1">Your name, if you like</span><input id="note-from" className={box} maxLength={80} value={f.from} onChange={up("from")} /></label></div>
+      <input className="hidden" tabIndex={-1} autoComplete="off" aria-hidden name="website" value={f.website} onChange={up("website")} />{err && <p role="alert" className="text-[#A8321A] text-[16px]">{err}</p>}
+      <button type="submit" disabled={st === "busy"} className="border border-[#14171a] bg-[#14171a] text-white px-6 h-12 text-[18px] hover:bg-white hover:text-[#14171a] transition-colors disabled:opacity-50">{st === "busy" ? "Sending" : "Send note"}</button></form>}</div></section>;
+}

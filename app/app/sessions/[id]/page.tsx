@@ -1,0 +1,1 @@
+import { DealRoom } from "@/components/app/deal"; export const metadata = { title: "Session" }; export default async function P({ params }: { params: Promise<{ id: string }> }) { return <DealRoom id={(await params).id} />; }

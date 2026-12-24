@@ -1,0 +1,1 @@
+import { Workspace } from "@/components/app/analysis"; export const metadata = { title: "Analysis" }; export default async function P({ params }: { params: Promise<{ id: string }> }) { const { id } = await params; return <Workspace key={id} id={id} />; }

@@ -1,0 +1,1 @@
+import { Suspense } from "react"; import { Studio } from "@/components/app/studio"; export const metadata = { title: "Report Studio" }; export default function P() { return <Suspense><Studio /></Suspense>; }

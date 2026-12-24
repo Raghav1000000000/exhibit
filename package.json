@@ -1,0 +1,36 @@
+{
+  "name": "project-intelligence",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack -p 3210",
+    "build": "next build --turbopack",
+    "start": "next start -p 3210",
+    "mentors:add": "node scripts/test-mentors.mjs",
+    "mentors:remove": "node scripts/test-mentors.mjs remove",
+    "admin:add": "node scripts/make-admin.mjs",
+    "admin:test": "node scripts/test-admin.mjs",
+    "db:setup": "node scripts/db-setup.mjs"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "framer-motion": "^14.14.0",
+    "jszip": "^3.10.1",
+    "lucide-react": "^1.79.0",
+    "next": "15.5.29",
+    "next-auth": "^4.24.11",
+    "pg": "^8.23.1",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

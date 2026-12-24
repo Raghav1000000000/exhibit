@@ -1,0 +1,1 @@
+import { Suspense } from "react"; import { Import } from "@/components/app/import"; export const metadata = { title: "Analyze" }; export default function P() { return <Suspense><Import /></Suspense>; }
